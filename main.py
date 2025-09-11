@@ -21,6 +21,8 @@ LOC_CON = 0.5
 NEPOCHS = 1000
 LR = 0.001
 
+# scDEED parameters 
+k = 0.5
 num_permutations = 1
 
 
@@ -28,13 +30,14 @@ num_permutations = 1
 dataset = upload_dataset()
 print('Number of events:', dataset.shape[0])
 print('Pre-UMAP dimensionality:', dataset.shape[1])
+nk = int(dataset.shape[0]*k)
 
 # Applying UMAP 
 reducer = umap.UMAP(n_neighbors=NN, min_dist=MD, n_components=2, metric=M, n_epochs=NEPOCHS, local_connectivity=LOC_CON, learning_rate=LR,random_state=100)
 X_latent = reducer.fit_transform(dataset)
 
 # Evaluate the reliability of the final embedding
-significativity_2D = significativity(dataset, X_latent, 1000, NN = NN, MD = MD, LOC_CON = LOC_CON, NEPOCHS = NEPOCHS, LR = LR, M = M,  num_permutations = num_permutations, plot_ = True)
+significativity_2D = significativity(dataset, X_latent, nk, NN = NN, MD = MD, LOC_CON = LOC_CON, NEPOCHS = NEPOCHS, LR = LR, M = M,  num_permutations = num_permutations, plot_ = True)
 
 
 # Plot the final results
