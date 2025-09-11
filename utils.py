@@ -1,11 +1,10 @@
-# Autor: Nicolò Cibrario, University of Torino                                 #
+# Autors: Nicolò Cibrario, University of Torino                                #
+#         Michela Negro, Louisiana State University                            #
 #------------------------------------------------------------------------------#
 
 import os
 import numpy as np
 from matplotlib import pyplot as plt
-import astropy.io.fits as pf
-import torch
 from sklearn.metrics import pairwise_distances
 from scipy.stats import pearsonr
 import umap.umap_ as umap
@@ -40,11 +39,11 @@ def permuted_umap(X_orig, num_permutations, NN, MD, n_components, LOC_CON, NEPOC
 
     return null_distributions
 
-def plot_distributions(correlation_vector, null_distributions, percentile_50, percentile_95):
+def plot_distributions(correlation_vector, null_distributions, percentile_5, percentile_95):
     bins = 150
     range_hist = [-0.25, 1]
     my_hist, bin_edges = np.histogram(correlation_vector, bins=bins, range = range_hist, density = True)
-    lower_bound = percentile_50
+    lower_bound = percentile_5
     upper_bound = percentile_95
     # Define colors for tails and center
     lower_tail_color = 'red'
@@ -71,7 +70,7 @@ def plot_distributions(correlation_vector, null_distributions, percentile_50, pe
     
     # Add vertical lines
     plt.axvline(x=percentile_95, color='green', label='95th percentile', linewidth=2)
-    plt.axvline(x=percentile_50, color='red', label='50th percentile', linewidth=2)
+    plt.axvline(x=percentile_5, color='red', label='50th percentile', linewidth=2)
     
     # Labels and legend
     plt.xlabel('Correlation')
@@ -144,7 +143,7 @@ def upload_dataset():
 	"""
 	print('----------------------------')
 	print('Load dataset...')
-	hl_1 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_short.npy')#../SmartWaterfalls/l_spaces/l_space_vector_minval5_weightedLoss_Mic_250_short_test+train.npy
+	hl_1 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_short.npy')
 	hl_2 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_medium.npy')
 	hl_3 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_200_long.npy' )
 

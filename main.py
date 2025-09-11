@@ -1,11 +1,10 @@
-# Autor: Nicolò Cibrario, University of Torino                                 #
+# Autors: Nicolò Cibrario, University of Torino                                #
+#         Michela Negro, Louisiana State University                            #
 #------------------------------------------------------------------------------#
 
 import os
 import numpy as np
 from matplotlib import pyplot as plt
-import astropy.io.fits as pf
-import torch
 from sklearn.metrics import pairwise_distances
 from scipy.stats import pearsonr
 import umap.umap_ as umap
