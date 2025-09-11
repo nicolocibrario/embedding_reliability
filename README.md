@@ -1,7 +1,7 @@
-# Reliability Evaluation of Dimensionality Reduction Embeddings
+# Embedding Reliability for Unsupervised Classification of GRB progenitors from Prompt gamma-ray Emission
 
 This repository provides a simple tool to **evaluate the reliability of embeddings produced by dimensionality reduction techniques** such as [UMAP](https://umap-learn.readthedocs.io/en/latest/).  
-The framework is based on the method introduced by [Xia et al. (scDEED)](https://www.nature.com/articles/s41467-024-45891-y): we developed a python-based framework for evaluating the **reliability score** for each data point, quantifying how trustworthy its embedding is compared to a permutation-based null model.
+The framework is based on the method introduced by [Xia et al. (scDEED)](https://www.nature.com/articles/s41467-024-45891-y): we developed a python-based framework for evaluating the **reliability score** for each data point, quantifying how trustworthy its embedding is compared to a permutation-based null model. In our case, we apply this model to assess the reliability of the Gamma Ray Bursts embedding found in  [Negro et al.](https://iopscience.iop.org/article/10.3847/1538-4357/ada8a9).
 
 ## Method Overview
 
@@ -32,9 +32,7 @@ Load your dataset into a NumPy array of shape:
 
 You can replace the provided dataset loader (upload_dataset) with your own function.
 
-**2. Fine tune the UMAP parameters**
-
-A tentative set of the standard UMAP parameters is reported in  `main.py`
+**2. Fine tune UMAP and scDEED parameters**
 
 **3. Run the main script**
 
