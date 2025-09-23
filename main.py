@@ -23,7 +23,7 @@ LR = 0.001
 
 # scDEED parameters 
 k = 0.5
-num_permutations = 1
+num_permutations = 3
 
 
 #Uploading dataset: modify this function to include your dataset
