@@ -7,9 +7,11 @@ The framework is based on the method introduced by [Xia et al. (scDEED)](https:/
 Nicoló Cibrario, Michela Negro
 
 ## How to cite
-If you use this code either at it is or modifying it for your specific application, please give the appropriate credits:
-- Cite this references [Xia et al. (scDEED)](https://www.nature.com/articles/s41467-024-45891-y), [Cibrario et al 2025]()
-- Link this repository
+If you use this code, either as is or with modifications for your specific application, please provide proper attribution. Here some guidelines:
+- Cite this references
+     - [Xia et al. (scDEED)](https://www.nature.com/articles/s41467-024-45891-y)
+     - [Cibrario et al 2025]()
+- Link this repository: https://github.com/nicolocibrario/embedding_reliability/
 
 ## Method Overview
 
