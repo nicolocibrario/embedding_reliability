@@ -3,6 +3,13 @@
 This repository provides a simple tool to **evaluate the reliability of embeddings produced by dimensionality reduction techniques** such as [UMAP](https://umap-learn.readthedocs.io/en/latest/).  
 The framework is based on the method introduced by [Xia et al. (scDEED)](https://www.nature.com/articles/s41467-024-45891-y): we developed a python-based framework for evaluating the **reliability score** for each data point, quantifying how trustworthy its embedding is compared to a permutation-based null model. In our case, we apply this model to assess the reliability of the Gamma Ray Bursts embedding found in  [Negro et al.](https://iopscience.iop.org/article/10.3847/1538-4357/ada8a9).
 
+## Authors
+Nicoló Cibrario, Michela Negro
+
+## How to cite
+- Cite this reference
+- Link this repository
+
 ## Method Overview
 
 For each data point:
