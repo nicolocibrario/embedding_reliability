@@ -10,7 +10,7 @@ Nicoló Cibrario, Michela Negro
 If you use this code, either as is or with modifications for your specific application, please provide proper attribution. Here some guidelines:
 - Cite this references
      - [Xia et al. (scDEED) 2023](https://www.nature.com/articles/s41467-024-45891-y)
-     - [Cibrario et al. 2025]()
+     - [Cibrario et al. 2025](https://github.com/nicolocibrario/embedding_reliability/blob/main/paper_draft.pdf)
      - [Negro et al. 2025](https://iopscience.iop.org/article/10.3847/1538-4357/ada8a9).
 - Link this repository: https://github.com/nicolocibrario/embedding_reliability/
 
