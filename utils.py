@@ -80,7 +80,6 @@ def plot_distributions(correlation_vector, null_distributions, percentile_5, per
     plt.ylabel('Normalized Counts')
     plt.tight_layout()
     plt.legend()
-    plt.savefig('/Users/nik/Desktop/fig1.pdf', bbox_inches='tight')
 
 
 def significativity(X_orig, X_latent, k, NN = 30, MD = 0., LOC_CON = 0.5, NEPOCHS = 1000, LR = 0.001, M = 'euclidean',  num_permutations = 3, plot_ = False):
