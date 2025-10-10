@@ -13,7 +13,7 @@ If you use this code, either as is or with modifications for your specific appli
      - [Cibrario et al. 2025](https://github.com/nicolocibrario/embedding_reliability/blob/main/paper_draft.pdf)
      - [Negro et al. 2025](https://iopscience.iop.org/article/10.3847/1538-4357/ada8a9).
 - Link this repository: https://github.com/nicolocibrario/embedding_reliability/
-- Link to Zenodo: [Zenodo](10.5281/zenodo.17315253)
+- Link to Zenodo: [Zenodo](https://doi.org/10.5281/zenodo.17315253)
 
 ## Method Overview
 
