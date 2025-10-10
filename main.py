@@ -9,12 +9,12 @@ from sklearn.metrics import pairwise_distances
 from scipy.stats import pearsonr
 import umap.umap_ as umap
 from sklearn.metrics.pairwise import cosine_similarity
-from utils import significativity, upload_dataset
+from utils import significativity, upload_dataset, upload_dataset_with_names
 
 
 # UMAP parameters
 NN = 30
-MD = 0.
+MD = 0.01
 n_components = 2
 M = 'euclidean'
 LOC_CON = 0.5
@@ -23,7 +23,7 @@ LR = 0.001
 
 # scDEED parameters 
 k = 0.5
-num_permutations = 3
+num_permutations = 1
 
 
 #Uploading dataset: modify this function to include your dataset
@@ -40,7 +40,7 @@ X_latent = reducer.fit_transform(dataset)
 significativity_2D = significativity(dataset, X_latent, nk, NN = NN, MD = MD, LOC_CON = LOC_CON, NEPOCHS = NEPOCHS, LR = LR, M = M,  num_permutations = num_permutations, plot_ = True)
 
 
-# Plot the final results
+# Plot results
 fig, ax = plt.subplots(figsize=(9, 7))
 # Define colors for each significativity level
 colors = {1: 'green', 0: 'silver', -1: 'red'}
@@ -50,18 +50,13 @@ labels = {1: 'Trustworthy', 0: 'None', -1: 'Dubious'}
 sc = ax.scatter(X_latent[:, 0],
                 X_latent[:, 1],
                 c=[colors[s] for s in significativity_2D], s=30, alpha=0.7)
-# Create custom legend
-legend_elements = [plt.Line2D([0], [0], marker='o', color='w', label=labels[key], markerfacecolor=color, markersize=10)
+legend_elements = [plt.Line2D([0], [0], marker='o', color='w', label=labels[key], markerfacecolor=color)
                    for key, color in colors.items()]
-ax.legend(handles=legend_elements, loc='lower left', fontsize=12)
+ax.legend(handles=legend_elements, loc='lower left')
 
 ax.set_xlabel('X', fontsize=18)
 ax.set_ylabel('Y', fontsize=18)
 ax.tick_params(axis='both', which='major', labelsize=18)
 plt.tight_layout()
 plt.show()
-
-
-
-
 

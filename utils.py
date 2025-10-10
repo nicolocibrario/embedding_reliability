@@ -10,6 +10,9 @@ from scipy.stats import pearsonr
 import umap.umap_ as umap
 from sklearn.metrics.pairwise import cosine_similarity
 
+plt.rc("text", usetex=True)
+plt.rc("font", family="serif", size=16)
+
 
 def permuted_umap(X_orig, num_permutations, NN, MD, n_components, LOC_CON, NEPOCHS, LR, M, k):
     n_samples = X_orig.shape[0]
@@ -40,7 +43,7 @@ def permuted_umap(X_orig, num_permutations, NN, MD, n_components, LOC_CON, NEPOC
     return null_distributions
 
 def plot_distributions(correlation_vector, null_distributions, percentile_5, percentile_95):
-    bins = 150
+    bins = 200
     range_hist = [-0.25, 1]
     my_hist, bin_edges = np.histogram(correlation_vector, bins=bins, range = range_hist, density = True)
     lower_bound = percentile_5
@@ -57,8 +60,8 @@ def plot_distributions(correlation_vector, null_distributions, percentile_5, per
             colors.append(upper_tail_color)  
         else:
             colors.append(hist_center_color)
-    plt.figure()
-    plt.bar(bin_edges[:-1]+0.005, 
+    plt.figure(figsize = (8,6))
+    plt.bar(bin_edges[:-1],#+0.005, 
             my_hist, 
             width=np.diff(bin_edges), 
             color=colors, edgecolor = 'none', alpha = 0.5) 
@@ -66,16 +69,18 @@ def plot_distributions(correlation_vector, null_distributions, percentile_5, per
     plt.hist(null_distributions, bins=bins, range=range_hist, histtype='step',
             color='black', label='Null distribution', linewidth=2, density=True)
     plt.hist(correlation_vector, bins=bins, range=[-0.25,bin_edges[-1]], histtype='step',
-            color='0.5', label='Real embedding', linewidth=4, density=True)
+            color='0.5', label='Real dataset', linewidth=4, density=True)
     
     # Add vertical lines
     plt.axvline(x=percentile_95, color='green', label='95th percentile', linewidth=2)
-    plt.axvline(x=percentile_5, color='red', label='50th percentile', linewidth=2)
+    plt.axvline(x=percentile_5, color='red', label='5th percentile', linewidth=2)
     
     # Labels and legend
     plt.xlabel('Correlation')
     plt.ylabel('Normalized Counts')
+    plt.tight_layout()
     plt.legend()
+    plt.savefig('/Users/nik/Desktop/fig1.pdf', bbox_inches='tight')
 
 
 def significativity(X_orig, X_latent, k, NN = 30, MD = 0., LOC_CON = 0.5, NEPOCHS = 1000, LR = 0.001, M = 'euclidean',  num_permutations = 3, plot_ = False):
@@ -130,6 +135,8 @@ def significativity(X_orig, X_latent, k, NN = 30, MD = 0., LOC_CON = 0.5, NEPOCH
     dub = (correlation_vector <= percentile_5)
     significativity[dub] = -1
 
+    print('Percentage of trustworthy eevents: ', np.sum(significativity == 1)/len(significativity))
+
     # plot actual and null distribution
     if plot_:
         plot_distributions(correlation_vector, null_distributions, percentile_5, percentile_95)
@@ -143,9 +150,9 @@ def upload_dataset():
 	"""
 	print('----------------------------')
 	print('Load dataset...')
-	hl_1 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_short.npy')
-	hl_2 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_medium.npy')
-	hl_3 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_200_long.npy' )
+	hl_1 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_short_test+train.npy')
+	hl_2 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_medium_test+train.npy')
+	hl_3 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_200_long_test+train.npy' )
 
 	# Normalization
 	hl_1 = (hl_1 - np.min(hl_1)) / (np.max(hl_1) - np.min(hl_1))
@@ -155,5 +162,27 @@ def upload_dataset():
 	hl = np.concatenate((hl_1, hl_2, hl_3), axis=1)
 
 	return hl
+
+
+def upload_dataset_with_names():
+    """
+    Upload the pre-UMAP dataset
+    """
+    print('----------------------------')
+    print('Load dataset...')
+    hl_1 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_short_test+train.npy')
+    hl_2 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_medium_test+train.npy')
+    hl_3 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_200_long_test+train.npy' )
+
+    # Normalization
+    hl_1 = (hl_1 - np.min(hl_1)) / (np.max(hl_1) - np.min(hl_1))
+    hl_2 = (hl_2 - np.min(hl_2)) / (np.max(hl_2) - np.min(hl_2))
+    hl_3 = (hl_3 - np.min(hl_3)) / (np.max(hl_3) - np.min(hl_3)) 
+
+    hl = np.concatenate((hl_1, hl_2, hl_3), axis=1)
+
+    name_list = np.load(f'./name_list_minval5_weightedLoss_Mic_test+train.npy', allow_pickle=True)
+
+    return hl, name_list
 
 
