@@ -149,9 +149,9 @@ def upload_dataset():
 	"""
 	print('----------------------------')
 	print('Load dataset...')
-	hl_1 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_short_test+train.npy')
-	hl_2 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_medium_test+train.npy')
-	hl_3 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_200_long_test+train.npy' )
+	hl_1 = np.load(f'short_timescales.npy')
+	hl_2 = np.load(f'medium_timescales.npy')
+	hl_3 = np.load(f'long_timescales.npy' )
 
 	# Normalization
 	hl_1 = (hl_1 - np.min(hl_1)) / (np.max(hl_1) - np.min(hl_1))
@@ -169,9 +169,9 @@ def upload_dataset_with_names():
     """
     print('----------------------------')
     print('Load dataset...')
-    hl_1 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_short_test+train.npy')
-    hl_2 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_250_medium_test+train.npy')
-    hl_3 = np.load(f'l_space_vector_minval5_weightedLoss_Mic_200_long_test+train.npy' )
+    hl_1 = np.load(f'short_timescales.npy')
+    hl_2 = np.load(f'medium_timescales.npy')
+    hl_3 = np.load(f'long_timescales.npy' )
 
     # Normalization
     hl_1 = (hl_1 - np.min(hl_1)) / (np.max(hl_1) - np.min(hl_1))
@@ -180,7 +180,7 @@ def upload_dataset_with_names():
 
     hl = np.concatenate((hl_1, hl_2, hl_3), axis=1)
 
-    name_list = np.load(f'./name_list_minval5_weightedLoss_Mic_test+train.npy', allow_pickle=True)
+    name_list = np.load(f'./grb_name_list.npy', allow_pickle=True)
 
     return hl, name_list
 
